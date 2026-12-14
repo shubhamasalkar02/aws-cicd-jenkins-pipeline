@@ -1,84 +1,148 @@
-🚀 AWS CI/CD Pipeline with Jenkins, Docker & Automatic Rollback
+<div align="center">
 
-End-to-End DevOps Project | Automated Build | Continuous Integration | Continuous Deployment | AWS EC2
+# 🚀 AWS CI/CD PIPELINE WITH JENKINS, DOCKER & AUTOMATIC ROLLBACK
 
-<p align="center">
-  <img src="https://img.shields.io/badge/AWS-EC2-orange?logo=amazonaws" />
-  <img src="https://img.shields.io/badge/Jenkins-CI%2FCD-red?logo=jenkins" />
-  <img src="https://img.shields.io/badge/Docker-Containerization-blue?logo=docker" />
-  <img src="https://img.shields.io/badge/Linux-Ubuntu-orange?logo=ubuntu" />
-  <img src="https://img.shields.io/badge/GitHub-Source%20Code-black?logo=github" />
-  <img src="https://img.shields.io/badge/Deployment-Automated-success" />
-</p>---
+### End-to-End DevOps Project | Continuous Integration | Continuous Deployment | AWS EC2
 
-📌 1. Project Overview
+![AWS](https://img.shields.io/badge/AWS-EC2-orange?logo=amazonaws)
+![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-red?logo=jenkins)
+![Docker](https://img.shields.io/badge/Docker-Containerization-blue?logo=docker)
+![Linux](https://img.shields.io/badge/Linux-Ubuntu-orange?logo=ubuntu)
+![GitHub](https://img.shields.io/badge/GitHub-Repository-black?logo=github)
 
-This project demonstrates an end-to-end CI/CD pipeline using Jenkins, Docker, GitHub, and AWS EC2.
+Automating application deployment using Jenkins, Docker, GitHub and AWS EC2 with an automatic rollback mechanism.
 
-The main objective is to automate the application build and deployment process whenever new code is pushed to the GitHub repository.
+</div>
 
-Jenkins automatically checks out the source code, builds a Docker image, deploys the application, transfers the Docker image to an AWS EC2 instance, and verifies the deployment.
+---
 
-An automatic rollback mechanism is implemented to restore the previous working Docker image if the new deployment fails its health check.
+# 📌 1. PROJECT OVERVIEW
 
-🎯 Project Objectives
+This project demonstrates an end-to-end CI/CD (Continuous Integration and Continuous Deployment) Pipeline using GitHub, Jenkins, Docker, Linux and AWS EC2.
+
+Whenever application code is updated in GitHub, Jenkins executes the pipeline to build a Docker image, deploy the application and validate the deployment.
+
+If the new deployment fails its health check, the pipeline attempts to restore the previously running Docker image.
+
+### 🎯 Project Objectives
 
 - Automate application deployment using Jenkins.
-- Integrate GitHub with Jenkins using a webhook.
+- Integrate GitHub with Jenkins.
 - Build Docker images automatically.
-- Deploy containerized applications on AWS EC2.
-- Implement deployment health checks.
-- Restore the previous working version when deployment fails.
-- Reduce manual deployment effort and downtime.
+- Deploy applications on AWS EC2.
+- Implement application health checks.
+- Configure automatic rollback for failed deployments.
+- Understand real-world DevOps CI/CD workflows.
 
-🏗️ 2. Project Architecture
+---
 
-flowchart TD
-    A[Developer] --> B[GitHub Repository]
-    B --> C[GitHub Webhook]
-    C --> D[Jenkins Pipeline]
-    D --> E[Checkout Source Code]
-    E --> F[Build Docker Image]
-    F --> G[Local Docker Deployment]
-    F --> H[Save Docker Image as TAR]
-    H --> I[SCP Transfer to EC2]
-    I --> J[Docker Load on EC2]
-    J --> K[Deploy New Container]
-    K --> L{Health Check}
-    L -->|Success| M[Application Running]
-    L -->|Failure| N[Remove Failed Container]
-    N --> O[Restore Previous Image]
-    O --> P[Previous Application Restored]
+# 🏗️ 2. PROJECT ARCHITECTURE
 
-🛠️ 3. Technologies Used
+### CI/CD Architecture Diagram
 
-Technology| Purpose
-AWS EC2| Cloud server for application deployment
-Ubuntu Linux| Operating system
-Jenkins| CI/CD automation
-Docker| Application containerization
-Git| Version control
-GitHub| Source code management
-GitHub Webhook| Pipeline trigger
-Shell Scripting| Deployment and rollback automation
-SSH| Secure remote server access
-SCP| Docker image transfer
+             👨‍💻 Developer
+                   |
+                   v
+            GitHub Repository
+                   |
+                   v
+           GitHub Webhook
+                   |
+                   v
+          Jenkins CI/CD Pipeline
+                   |
+                   v
+             Source Checkout
+                   |
+                   v
+           Docker Image Build
+                   |
+                   v
+           Docker Image Versioning
+                   |
+                   v
+             Docker Save (.tar)
+                   |
+                   v
+              SCP Transfer
+                   |
+                   v
+              AWS EC2 Server
+                   |
+                   v
+             Docker Image Load
+                   |
+                   v
+          New Container Deployment
+                   |
+                   v
+             Health Check
+                   |
+             +-----+-----+
+             |           |
+           PASS        FAIL
+             |           |
+             v           v
+       Deployment    Remove Failed
+        Successful     Container
+                         |
+                         v
+                   Previous Image
+                      Restore
+                         |
+                         v
+                   Rollback Attempt
+### 🔄 CI/CD Workflow
 
-⚙️ 4. Project Features
+1. Developer pushes code to GitHub.
+2. Jenkins receives the configured pipeline trigger.
+3. Jenkins checks out the latest source code.
+4. Docker builds a new image.
+5. Image is tagged using the Jenkins build number.
+6. Docker image is exported as a TAR archive.
+7. SCP transfers the archive to AWS EC2.
+8. SSH executes remote deployment commands.
+9. The new Docker container starts.
+10. Application health check is performed.
+11. If successful, the new version remains deployed.
+12. If unsuccessful, the pipeline attempts automatic rollback.
 
-1. Automated pipeline execution.
-2. GitHub source code integration.
-3. Jenkins Declarative Pipeline.
-4. Docker image creation with unique build numbers.
-5. Local container deployment.
-6. Docker image export using "docker save".
-7. Secure image transfer using SCP and SSH.
-8. Automated AWS EC2 deployment.
-9. Deployment health check.
-10. Automatic rollback to the previous Docker image.
-11. Jenkins console-based deployment status.
+---
 
-📂 5. Project Repository Structure
+# ⭐ 3. PROJECT HIGHLIGHTS
+
+| Feature | Description |
+|---|---|
+| Automated CI/CD | Jenkins pipeline automation |
+| GitHub Integration | Source code management |
+| Docker Build | Automated Docker image creation |
+| Image Versioning | Jenkins build number tagging |
+| AWS EC2 Deployment | Cloud-based application hosting |
+| SSH & SCP | Secure remote deployment and transfer |
+| Health Check | Deployment validation |
+| Automatic Rollback | Previous image restoration attempt |
+| Jenkins Console | Build and deployment logs |
+
+---
+
+# 🛠️ 4. TECHNOLOGIES USED
+| Technology | Purpose |
+|---|---|
+| AWS EC2 | Cloud Infrastructure |
+| Ubuntu Linux | Operating System |
+| Jenkins | CI/CD Automation |
+| Docker | Containerization |
+| Git | Version Control |
+| GitHub | Source Code Repository |
+| GitHub Webhook | Pipeline Trigger |
+| Nginx | Web Server |
+| Shell Scripting | Automation |
+| SSH | Remote Server Access |
+| SCP | File Transfer |
+
+---
+
+# 📂 5. PROJECT STRUCTURE
 
 aws-cicd-jenkins-pipeline/
 │
@@ -86,171 +150,173 @@ aws-cicd-jenkins-pipeline/
 │   └── index.html
 │
 ├── project screenshots/
-│
-├── Dockerfile
-│
-├── Jenkinsfile
+│   ├── Deployment-Console-Output.png
+│   ├── Jenkins-Dashboard.png
+│   ├── Jenkins-Pipeline-Config.png
+│   ├── aws-ec2-deployment.png
+│   ├── jenkins-pipeline-success-1.png
+│   ├── jenkins-pipeline-success.png
+│   └── rollback-success.png
 │
 ├── .gitignore
-│
+├── Dockerfile
+├── Jenkinsfile
 └── README.md
+### 📄 File Description
 
-File Description
-
-File| Description
-"app/index.html"| Application frontend
-"Dockerfile"| Builds the Nginx-based Docker image
-"Jenkinsfile"| Defines CI/CD and rollback stages
-".gitignore"| Excludes unnecessary files
-"project screenshots/"| Project execution screenshots
-"README.md"| Project documentation
+| File | Description |
+|---|---|
+| app/index.html | Application frontend |
+| Dockerfile | Docker image configuration |
+| Jenkinsfile | CI/CD pipeline stages |
+| .gitignore | Git ignored files |
+| project screenshots/ | Project screenshots |
+| README.md | Project documentation |
 
 ---
 
-🚀 6. Complete Project Implementation
+# ⚙️ 6. PREREQUISITES
 
-Step 1: Install Required Tools
+Before starting this project, install or configure:
 
-Before starting, make sure the following tools are available:
-
-- Ubuntu Linux
 - Git
 - Docker
 - Jenkins
-- AWS account
-- GitHub account
+- AWS Account
+- AWS EC2 Ubuntu Instance
+- GitHub Account
+- SSH Key Pair
+- Jenkins Required Plugins
 
-Install Git
+Important: Configure Docker access for the Jenkins agent and store the EC2 SSH private key securely in Jenkins Credentials.
 
+---
+
+# 🚀 7. PROJECT SETUP
+
+## Step 1: Clone Repository
+
+git clone https://github.com/shubhamasalkar02/aws-cicd-jenkins-pipeline.git
+```bash
+cd aws-cicd-jenkins-pipeline
+
+Check files:
+
+bash
+ls -la
+
+## Step 2: Install Git
+
+bash
 sudo apt update
 sudo apt install git -y
 
 Verify:
 
+bash
 git --version
 
-Install Docker
+## Step 3: Install Docker
 
+bash
 sudo apt update
 sudo apt install docker.io -y
 
 Start Docker:
 
+bash
 sudo systemctl start docker
 sudo systemctl enable docker
 
 Verify:
 
+bash
 docker --version
 
-Check Docker service:
+## Step 4: Create AWS EC2 Instance
 
-sudo systemctl status docker
+1. Open AWS Management Console.
+2. Navigate to EC2.
+3. Launch Ubuntu Server.
+4. Select an instance type.
+5. Create or select an SSH Key Pair.
+6. Configure Security Group.
+7. Launch the instance.
 
-Step 2: Clone the GitHub Repository
+### Security Group Configuration
 
-Clone the project:
+| Port | Purpose |
+|---|---|
+| 22 | SSH |
+| 80 | Web Application |
+| 8080 | Jenkins (if applicable) |
 
-git clone https://github.com/shubhamasalkar02/aws-cicd-jenkins-pipeline.git
+Restrict SSH and Jenkins access to trusted IP addresses.
 
-Navigate into the project:
+## Step 5: Connect to AWS EC2
 
-cd aws-cicd-jenkins-pipeline
-
-Check project files:
-
-ls -la
-
-Step 3: Create an AWS EC2 Instance
-
-1. Log in to AWS Management Console.
-2. Open EC2 Dashboard.
-3. Launch a new EC2 instance.
-4. Select Ubuntu Server.
-5. Choose an appropriate instance type.
-6. Create or select a key pair.
-7. Configure the security group.
-8. Launch the instance.
-
-Security Group Configuration
-
-Configure only the ports required for your setup.
-
-Port| Purpose
-22| SSH access
-80| Application access
-8080| Jenkins access, if Jenkins runs on this instance
-
-Restrict SSH and Jenkins access to trusted IP addresses wherever possible.
-
-Connect to EC2
-
+bash
 chmod 400 your-key.pem
 
+
+bash
 ssh -i your-key.pem ubuntu@YOUR_EC2_PUBLIC_IP
 
-Replace the placeholder with your actual key file and EC2 public IP.
+Replace the key filename and IP with your actual values.
 
-Step 4: Install Docker on AWS EC2
+## Step 6: Install Docker on EC2
 
-Update packages:
-
+bash
 sudo apt update
-
-Install Docker:
-
 sudo apt install docker.io -y
 
-Start Docker:
 
+bash
 sudo systemctl start docker
 sudo systemctl enable docker
 
 Verify:
 
+bash
 sudo docker --version
 
-Step 5: Configure Jenkins
+## Step 7: Configure Jenkins
 
-Make sure Jenkins is installed and running on your Jenkins server.
+1. Open Jenkins Dashboard.
+2. Install required plugins.
+3. Configure Git integration.
+4. Install SSH Agent Plugin.
+5. Configure Jenkins Credentials.
+6. Add EC2 SSH private key.
 
-Open Jenkins:
+Credential ID used in the pipeline:
 
-http://YOUR_JENKINS_SERVER_IP:8080
-
-Required Jenkins Configuration
-
-1. Install the required Jenkins plugins.
-2. Configure Git integration.
-3. Configure Docker access for the Jenkins agent.
-4. Install the SSH Agent plugin.
-5. Add your EC2 SSH private key in Jenkins Credentials.
-6. Set the credential ID to:
-
+text
 ec2-ssh-key
 
-7. Create a Pipeline job.
-8. Connect it to your GitHub repository.
-9. Configure the Jenkinsfile as the pipeline definition.
+7. Create a Jenkins Pipeline Job.
+8. Connect the GitHub repository.
+9. Configure the pipeline to use the repository Jenkinsfile.
 
-Important: The Jenkins agent executing this pipeline needs Docker CLI access, the SSH Agent plugin and appropriate permissions.
+## Step 8: Configure GitHub Webhook
 
-Step 6: Configure GitHub Webhook
-
-1. Open your GitHub repository.
+1. Open GitHub Repository.
 2. Navigate to Settings.
 3. Open Webhooks.
-4. Add a webhook pointing to your Jenkins GitHub webhook endpoint.
-5. Select the required push event.
+4. Add Jenkins webhook endpoint.
+5. Select Push Events.
 6. Save the webhook.
 7. Verify webhook delivery.
 
-The Jenkins job must also be configured to respond to the GitHub push trigger.
+Configure the Jenkins job to respond to the webhook trigger.
 
-Step 7: Understand the Dockerfile
+---
 
-The project uses an Nginx Alpine base image.
+# 🐳 8. DOCKERFILE EXPLANATION
 
+### Dockerfile
+
+dockerfile
 FROM nginx:alpine
 
 COPY app/index.html /usr/share/nginx/html/index.html
@@ -259,210 +325,258 @@ EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
 
-Explanation
+### Explanation
 
-- "FROM nginx:alpine" – Uses a lightweight Nginx image.
-- "COPY" – Copies the application HTML file into the Nginx web directory.
-- "EXPOSE 80" – Documents the application port.
-- "CMD" – Starts the Nginx server in the foreground.
+| Command | Purpose |
+|---|---|
+| FROM | Uses Nginx Alpine image |
+| COPY | Copies application HTML |
+| EXPOSE | Documents port 80 |
+| CMD | Starts Nginx server |
 
-Step 8: Understand the Jenkinsfile
+### Build Docker Image
 
-The Jenkinsfile contains the automation logic.
+bash
+docker build -t aws-cicd-app:manual .
 
-Pipeline Stages
+### Run Docker Container
 
-Stage 1: Checkout
+bash
+docker run -d --name aws-cicd-test -p 8082:80 aws-cicd-app:manual
 
-checkout scm
+Open:
 
-Retrieves the source code from GitHub.
-
-Stage 2: Build Docker Image
-
-docker build -t aws-cicd-app:${BUILD_NUMBER} .
-
-Creates a Docker image with a unique Jenkins build number.
-
-Stage 3: Deploy Locally
-
-docker rm -f aws-cicd-app || true
-
-docker run -d --name aws-cicd-app \
--p 8082:80 aws-cicd-app:${BUILD_NUMBER}
-
-Runs the newly created image locally on port 8082.
-
-Stage 4: Prepare Docker Image
-
-docker save -o aws-cicd-app-${BUILD_NUMBER}.tar \
-aws-cicd-app:${BUILD_NUMBER}
-
-Exports the Docker image into a TAR archive.
-
-Stage 5: Transfer Image to EC2
-
-scp aws-cicd-app-${BUILD_NUMBER}.tar \
-ubuntu@YOUR_EC2_PUBLIC_IP:/tmp/
-
-Transfers the image archive to the EC2 server.
-
-Stage 6: Deploy on AWS EC2
-
-sudo docker load -i /tmp/aws-cicd-app-${BUILD_NUMBER}.tar
-
-Loads the Docker image on the EC2 instance.
-
-The pipeline then starts the new container:
-
-sudo docker run -d --name aws-cicd-app \
--p 80:80 aws-cicd-app:${BUILD_NUMBER}
-
-Stage 7: Health Check
-
-timeout 5 bash -c '</dev/tcp/127.0.0.1/80'
-
-Checks whether the application port is accepting TCP connections.
-
-Stage 8: Automatic Rollback
-
-If the new deployment fails its health check:
-
-1. The failed container is removed.
-2. The previous Docker image is identified.
-3. The previous image is started again.
-4. Jenkins reports the failed deployment.
-
-This provides a basic automated recovery mechanism.
-
----
-
-🧪 7. Testing and Validation
-
-The following scenarios are included in the project testing workflow.
-
-Test Scenario| Expected Result
-GitHub code push| Jenkins pipeline trigger
-Docker image build| New image created
-Local deployment| Container runs on port 8082
-EC2 image transfer| TAR file transferred
-EC2 deployment| Application accessible on port 80
-Successful health check| Deployment succeeds
-Failed health check| Previous image restored
-
-Verify Docker Containers
+text
+http://localhost:8082
+`
+Check container:
 
 docker ps
+Cleanup test container:
 
-Verify Docker Images
+docker rm -f aws-cicd-test
+---
+
+# 🔧 9. JENKINS PIPELINE
+
+The Jenkinsfile automates the complete CI/CD workflow.
+
+### Pipeline Stages
+
+| Stage | Description |
+|---|---|
+| 1. Checkout | GitHub source checkout |
+| 2. Build Docker Image | Builds versioned Docker image |
+| 3. Deploy Locally | Runs container on port 8082 |
+| 4. Prepare Image | Exports Docker image as TAR |
+| 5. Deploy to EC2 | Transfers image using SCP and SSH |
+| 6. Health Check | Validates application availability |
+| 7. Rollback | Attempts previous image restoration |
+
+### Important Docker Commands
+
+Build image:
+
+docker build -t aws-cicd-app:${BUILD_NUMBER} .
+Run container:
+
+docker run -d --name aws-cicd-app -p 8082:80 aws-cicd-app:${BUILD_NUMBER}
+Save image:
+
+docker save -o aws-cicd-app-${BUILD_NUMBER}.tar aws-cicd-app:${BUILD_NUMBER}
+Transfer image:
+
+scp aws-cicd-app-${BUILD_NUMBER}.tar ubuntu@YOUR_EC2_PUBLIC_IP:/tmp/
+Load image:
+
+sudo docker load -i /tmp/aws-cicd-app-${BUILD_NUMBER}.tar
+Deploy on EC2:
+
+sudo docker run -d --name aws-cicd-app -p 80:80 aws-cicd-app:${BUILD_NUMBER}
+---
+
+# 🔁 10. AUTOMATIC ROLLBACK MECHANISM
+
+Automatic rollback is one of the most important features of this project.
+
+### How Automatic Rollback Works
+
+1. Identify the previously running Docker image.
+2. Load the new Docker image.
+3. Stop and remove the previous container.
+4. Start the new application container.
+5. Perform application health check.
+6. If successful, continue with the new deployment.
+7. If unsuccessful, remove the failed container.
+8. Attempt to restore the previous Docker image.
+
+### Rollback Architecture
+
+       New Docker Image
+              |
+              v
+       Deploy on AWS EC2
+              |
+              v
+          Health Check
+              |
+        +-----+-----+
+        |           |
+      PASS         FAIL
+        |           |
+        v           v
+   New Version   Remove Failed
+    Running       Container
+                     |
+                     v
+                Restore Old
+                  Image
+                     |
+                     v
+                Rollback
+                 Attempt
+Note: The current pipeline uses a basic TCP port availability check. Production deployments should use an HTTP health endpoint and validate the application response. Rollback is an attempted recovery, not a guarantee.
+
+---
+
+# 🧪 11. TESTING & VALIDATION
+
+| Test Case | Expected Result |
+|---|---|
+| GitHub Push | Jenkins Pipeline Trigger |
+| Docker Build | New Docker Image |
+| Local Deployment | Container Running |
+| SCP Transfer | Image Transferred |
+| EC2 Deployment | Application Accessible |
+| Health Check | Deployment Validation |
+| Failed Deployment | Rollback Attempt |
+
+### Useful Commands
+
+Check running containers:
+
+docker ps
+Check Docker images:
 
 docker images
+Check application logs:
 
-Check Jenkins Console Output
+docker logs aws-cicd-app
+Check Jenkins:
 
-Open the Jenkins job and select:
+Jenkins Dashboard → Pipeline Job → Build History → Console Output
+---
 
-Build History → Console Output
+# 📸 12. PROJECT SCREENSHOTS
 
-Check the deployment and rollback messages.
+### 1. Jenkins Dashboard
+
+![Jenkins Dashboard](project%20screenshots/Jenkins-Dashboard.png)
+
+### 2. Jenkins Pipeline Configuration
+
+![Jenkins Pipeline Configuration](project%20screenshots/Jenkins-Pipeline-Config.png)
+
+### 3. Jenkins Pipeline Success
+
+![Jenkins Pipeline Success](project%20screenshots/jenkins-pipeline-success.png)
+
+### 4. Jenkins Pipeline Build Details
+
+![Jenkins Pipeline Details](project%20screenshots/jenkins-pipeline-success-1.png)
+
+### 5. AWS EC2 Deployment
+
+![AWS EC2 Deployment](project%20screenshots/aws-ec2-deployment.png)
+
+### 6. Deployment Console Output
+
+![Deployment Console Output](project%20screenshots/Deployment-Console-Output.png)
+
+### 7. Automatic Rollback
+
+![Rollback Success](project%20screenshots/rollback-success.png)
 
 ---
 
-📸 8. Project Screenshots
-
-Screenshots are available in the "project screenshots/" directory.
-
-1. Jenkins Pipeline Execution
-
-Shows Jenkins pipeline execution and build status.
-
-2. Docker Image Build
-
-Shows Docker image creation and build version.
-
-3. AWS EC2 Deployment
-
-Shows application deployment on the AWS EC2 instance.
-
-4. Application Running
-
-Shows the deployed application in the browser.
-
-5. Automatic Rollback
-
-Shows rollback execution in Jenkins Console Output.
-
-Add the corresponding repository screenshot files below each section using relative Markdown image paths.
-
----
-
-📚 9. Learning Outcomes
+# 📚 13. KEY LEARNING OUTCOMES
 
 Through this project, I gained practical experience in:
-
 - Understanding end-to-end CI/CD workflows.
-- Integrating GitHub with Jenkins.
-- Creating Jenkins Declarative Pipelines.
-- Writing and understanding Jenkinsfiles.
-- Building Docker images.
-- Managing Docker containers.
-- Using Docker image versioning.
-- Deploying applications on AWS EC2.
-- Performing remote deployment using SSH.
-- Transferring Docker images using SCP.
-- Implementing deployment health checks.
-- Understanding automated rollback strategies.
-- Troubleshooting deployment failures.
-- Understanding cloud infrastructure and automation.
-
-💼 10. Real-World Applications
-
-This project demonstrates concepts used in real-world DevOps environments:
-
-- Automated application releases.
-- Container-based deployments.
-- CI/CD pipeline automation.
-- Cloud server deployment.
-- Deployment failure recovery.
-- Application availability improvement.
-- Version-controlled deployments.
-
-🔐 11. Security and Best Practices
-
-- Never upload private SSH keys to GitHub.
-- Never expose AWS credentials in source code.
-- Use Jenkins Credentials for sensitive information.
-- Restrict SSH access using security group rules.
-- Avoid hardcoding EC2 public IP addresses in Jenkinsfiles.
-- Prefer environment variables or managed configuration for deployment targets.
-- Use proper HTTP-level health checks for production applications.
-- Retain previous image versions until rollback is no longer required.
-
-🏁 12. Conclusion
-
-This project demonstrates an automated CI/CD deployment workflow using Jenkins, Docker, GitHub, and AWS EC2.
-
-By implementing automated image building, remote deployment, health checks, and rollback functionality, the project demonstrates practical knowledge of DevOps automation and cloud deployment.
-
-It helped me understand how application deployment can be automated, how deployment failures can be handled, and how previous working versions can be restored.
+- Git and GitHub integration.
+- Jenkins Declarative Pipeline.
+- Jenkinsfile configuration.
+- Docker image building.
+- Docker container management.
+- Docker image versioning.
+- AWS EC2 deployment.
+- Linux administration.
+- SSH remote connectivity.
+- SCP file transfer.
+- Shell scripting.
+- Application health checks.
+- Automatic rollback concepts.
+- Deployment troubleshooting.
+- Cloud deployment automation.
 
 ---
 
-👨‍💻 Author
+# 💼 14. REAL-WORLD APPLICATIONS
 
-Shubham Asalkar
+This project demonstrates concepts used in:
+
+- Automated software releases.
+- CI/CD pipeline implementation.
+- Container-based application deployment.
+- Cloud infrastructure management.
+- Deployment failure recovery.
+- Version-controlled releases.
+- Reducing manual deployment activities.
+
+---
+
+# 🔐 15. SECURITY BEST PRACTICES
+
+- Never upload SSH private keys to GitHub.
+- Never expose AWS credentials in source code.
+- Use Jenkins Credentials for sensitive information.
+- Restrict SSH access through Security Groups.
+- Secure Jenkins Dashboard access.
+- Use environment variables for configuration.
+- Validate deployments using proper HTTP health checks.
+- Clean unused Docker images and containers.
+- Delete unused AWS resources to avoid unnecessary charges.
+
+---
+
+# 🏁 16. CONCLUSION
+
+This project demonstrates an end-to-end AWS CI/CD Pipeline using Jenkins, Docker, GitHub and AWS EC2.
+
+By implementing automated Docker image building, deployment, health checks and rollback logic, I gained practical experience in real-world DevOps workflows.
+
+This project strengthened my understanding of:
+
+CI/CD Automation | Docker | Jenkins | AWS EC2 | Linux | Git | GitHub | Shell Scripting | Deployment Automation
+
+---
+
+# 👨‍💻 AUTHOR
+
+## Shubham Asalkar
 
 Aspiring DevOps Engineer | AWS Cloud Engineer
 
 - GitHub: https://github.com/shubhamasalkar02
 - LinkedIn: https://www.linkedin.com/in/shubham-asalkar-223281285/
-
-🔗 Project Repository
-
-"View AWS CI/CD Pipeline Project on GitHub" (https://github.com/shubhamasalkar02/aws-cicd-jenkins-pipeline)
+- Project Repository: https://github.com/shubhamasalkar02/aws-cicd-jenkins-pipeline
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star!
+<div align="center">
 
-Thank you for visiting my project!
+### ⭐ If you find this project useful, please give it a STAR!
+
+Thank You for Visiting My Project! 🚀
+
+</div>
