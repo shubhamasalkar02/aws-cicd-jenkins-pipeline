@@ -143,7 +143,7 @@ If the new deployment fails its health check, the pipeline attempts to restore t
 ---
 
 # 📂 5. PROJECT STRUCTURE
-
+```text
 aws-cicd-jenkins-pipeline/
 │
 ├── app/
@@ -162,6 +162,7 @@ aws-cicd-jenkins-pipeline/
 ├── Dockerfile
 ├── Jenkinsfile
 └── README.md
+```
 ### 📄 File Description
 
 | File | Description |
@@ -195,44 +196,44 @@ Important: Configure Docker access for the Jenkins agent and store the EC2 SSH p
 # 🚀 7. PROJECT SETUP
 
 ## Step 1: Clone Repository
-'''bash
+```bash
 git clone https://github.com/shubhamasalkar02/aws-cicd-jenkins-pipeline.git
 
 cd aws-cicd-jenkins-pipeline
-'''
+```
 Check files:
 
-'''bash
+```bash
 ls -la
-'''
+```
 ## Step 2: Install Git
 
-'''bash
+```bash
 sudo apt update
 sudo apt install git -y
-'''
+```
 Verify:
 
-'''bash
+```bash
 git --version
-'''
+```
 ## Step 3: Install Docker
 
-'''bash
+```bash
 sudo apt update
 sudo apt install docker.io -y
-'''
+```
 Start Docker:
 
-'''bash
+```bash
 sudo systemctl start docker
 sudo systemctl enable docker
-'''
+```
 Verify:
 
-'''bash
+```bash
 docker --version
-'''
+```
 ## Step 4: Create AWS EC2 Instance
 
 1. Open AWS Management Console.
@@ -255,31 +256,31 @@ Restrict SSH and Jenkins access to trusted IP addresses.
 
 ## Step 5: Connect to AWS EC2
 
-'''bash
+```bash
 chmod 400 your-key.pem
-'''
+```
 
-'''bash
+```bash
 ssh -i your-key.pem ubuntu@YOUR_EC2_PUBLIC_IP
-'''
+```
 Replace the key filename and IP with your actual values.
 
 ## Step 6: Install Docker on EC2
 
-'''bash
+```bash
 sudo apt update
 sudo apt install docker.io -y
-'''
+```
 
-'''bash
+```bash
 sudo systemctl start docker
 sudo systemctl enable docker
-'''
+```
 Verify:
 
-'''bash
+```bash
 sudo docker --version
-'''
+```
 ## Step 7: Configure Jenkins
 
 1. Open Jenkins Dashboard.
@@ -291,9 +292,9 @@ sudo docker --version
 
 Credential ID used in the pipeline:
 
-'''text
+```text
 ec2-ssh-key
-'''
+```
 7. Create a Jenkins Pipeline Job.
 8. Connect the GitHub repository.
 9. Configure the pipeline to use the repository Jenkinsfile.
@@ -316,7 +317,7 @@ Configure the Jenkins job to respond to the webhook trigger.
 
 ### Dockerfile
 
-'''dockerfile
+```dockerfile
 FROM nginx:alpine
 
 COPY app/index.html /usr/share/nginx/html/index.html
@@ -324,7 +325,7 @@ COPY app/index.html /usr/share/nginx/html/index.html
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
-'''
+```
 ### Explanation
 
 | Command | Purpose |
@@ -336,30 +337,30 @@ CMD ["nginx", "-g", "daemon off;"]
 
 ### Build Docker Image
 
-'''bash
+```bash
 docker build -t aws-cicd-app:manual .
-'''
+```
 ### Run Docker Container
 
-'''bash
+```bash
 docker run -d --name aws-cicd-test -p 8082:80 aws-cicd-app:manual
-'''
+```
 Open:
 
-'''text
+```text
 http://localhost:8082
-'''
+```
 
 Check container:
 
-'''bash
+```bash
 docker ps
-'''
+```
 Cleanup test container:
 
-'''bash
+```bash
 docker rm -f aws-cicd-test
-'''
+```
 ---
 # 🔧 9. JENKINS PIPELINE
 
@@ -380,30 +381,30 @@ The Jenkinsfile automates the complete CI/CD workflow.
 ### Important Docker Commands
 
 Build image:
-'''bash
+```bash
 docker build -t aws-cicd-app:${BUILD_NUMBER} .
-'''
+```
 Run container:
-'''bash
+```bash
 docker run -d --name aws-cicd-app -p 8082:80 aws-cicd-app:${BUILD_NUMBER}
-'''
+```
 Save image:
-'''bash
+```bash
 docker save -o aws-cicd-app-${BUILD_NUMBER}.tar aws-cicd-app:${BUILD_NUMBER}
-'''
+```
 Transfer image:
-'''bash
+```bash
 scp aws-cicd-app-${BUILD_NUMBER}.tar ubuntu@YOUR_EC2_PUBLIC_IP:/tmp/
-'''
+```
 Load image:
-'''bash
+```bash
 sudo docker load -i /tmp/aws-cicd-app-${BUILD_NUMBER}.tar
-'''
+```
 Deploy on EC2:
 
-'''bash
+```bash
 sudo docker run -d --name aws-cicd-app -p 80:80 aws-cicd-app:${BUILD_NUMBER}
-'''
+```
 ---
 
 # 🔁 10. AUTOMATIC ROLLBACK MECHANISM
@@ -465,21 +466,21 @@ Note: The current pipeline uses a basic TCP port availability check. Production 
 ### Useful Commands
 
 Check running containers:
-'''bash
+```bash
 docker ps
-'''
+```
 Check Docker images:
-'''bash
+```bash
 docker images
-'''
+```
 Check application logs:
-'''bash
+```bash
 docker logs aws-cicd-app
-'''
+```
 Check Jenkins:
-'''text
+```text
 Jenkins Dashboard → Pipeline Job → Build History → Console Output
-'''
+```
 
 ---
 
