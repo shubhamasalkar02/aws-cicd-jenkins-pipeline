@@ -197,7 +197,7 @@ Important: Configure Docker access for the Jenkins agent and store the EC2 SSH p
 ## Step 1: Clone Repository
 
 git clone https://github.com/shubhamasalkar02/aws-cicd-jenkins-pipeline.git
-```bash
+
 cd aws-cicd-jenkins-pipeline
 
 Check files:
