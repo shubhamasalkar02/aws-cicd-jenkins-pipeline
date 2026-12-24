@@ -538,7 +538,7 @@ Through this project, I gained practical experience in:
 
 ---
 
-# 💼 14. REAL-WORLD APPLICATIONS
+# 💼 14. REAL-WORLD APPLICATIONS 🚀
 
 This project demonstrates concepts used in:
 
@@ -585,7 +585,7 @@ CI/CD Automation | Docker | Jenkins | AWS EC2 | Linux | Git | GitHub | Shell Scr
 Aspiring DevOps Engineer | AWS Cloud Engineer
 
 - GitHub: https://github.com/shubhamasalkar02
-- LinkedIn: https://www.linkedin.com/in/shubham-asalkar-223281285/
+- LinkedIn: https://www.linkedin.com/in/shubham-asalkar-223281285/ 
 - Project Repository: https://github.com/shubhamasalkar02/aws-cicd-jenkins-pipeline
 
 ---
